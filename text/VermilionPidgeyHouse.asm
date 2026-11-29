@@ -128,7 +128,7 @@ _VermilionHousesText10::
 _VermilionHousesText11::
 	text "'Dear JANDRO,"
 	line "here everybody is"
-	cont "Completely nuts."
+	cont "completely nuts."
 
 	para "I'm turning crazy."
 	line "The other day,"
