@@ -395,7 +395,7 @@ SpawnPikachu_::
 	jp nz, Func_fc76a
 	ld a, [hl]
 	and $7f
-	cp $a
+	cp $b ; edited, was $a, to add asm_FastPikachuJump
 	jr c, .valid
 	xor a
 .valid
@@ -420,6 +420,7 @@ PointerTable_fc710:
 	dw asm_fc904
 	dw asm_fc937
 	dw asm_fc969
+	dw asm_FastPikachuJump ; new, status $a
 	dw .nop
 
 .nop:
@@ -904,6 +905,18 @@ asm_fc9ee:
 	ret
 
 Func_fca0a:
+; new: Pikachu only starts its ledge jump on the step after the player lands; when running,
+; the vanilla jump (2 tiles in 8 updates) is only as fast as the player, so it'd stay
+; one extra step behind: jump twice as fast instead
+	ld a, [wd736]
+	bit 6, a ; is the player still jumping down a ledge? then they're not running
+	jr nz, .vanillaJump
+	push bc
+	callfar AreWeSpeedingUp ; c flag if going fast
+	pop bc
+	jr c, FastPikachuJump
+.vanillaJump
+; back to vanilla
 	ld hl, wSpritePikachuStateData2WalkAnimationCounter - wSpritePikachuStateData1
 	add hl, bc
 	ld [hl], $8
@@ -925,6 +938,47 @@ asm_fca1c:
 	ld hl, wSpritePikachuStateData1MovementStatus - wSpritePikachuStateData1
 	add hl, bc
 	ld [hl], $1
+	ret
+
+FastPikachuJump: ; new, ledge jump while the player is running: 2 tiles in 4 updates
+	ld hl, wSpritePikachuStateData2WalkAnimationCounter - wSpritePikachuStateData1
+	add hl, bc
+	ld [hl], $4
+	ld hl, wSpritePikachuStateData1MovementStatus - wSpritePikachuStateData1
+	add hl, bc
+	ld [hl], $a
+	call AddPikachuStepVector
+	call AddPikachuStepVector
+asm_FastPikachuJump:
+	call QuadrupleAddPikachuStepVectorToScreenPixelCoords
+	call GetPikachuWalkingAnimationSpeed
+	call UpdatePikachuWalkingSprite
+	ld hl, wSpritePikachuStateData2WalkAnimationCounter - wSpritePikachuStateData1
+	add hl, bc
+	dec [hl]
+	ret nz
+	call ResetPikachuStepVector
+	call ComputePikachuFacingDirection
+	ld hl, wSpritePikachuStateData1MovementStatus - wSpritePikachuStateData1
+	add hl, bc
+	ld [hl], $1
+	ret
+
+QuadrupleAddPikachuStepVectorToScreenPixelCoords: ; new, 8 pixels per update
+	ld hl, wSpritePikachuStateData1YStepVector - wSpritePikachuStateData1
+	add hl, bc
+	ld a, [hli]
+	add a
+	add a
+	add a
+	add [hl]
+	ld [hli], a
+	ld a, [hli]
+	add a
+	add a
+	add a
+	add [hl]
+	ld [hl], a
 	ret
 
 AddPikachuStepVector:
