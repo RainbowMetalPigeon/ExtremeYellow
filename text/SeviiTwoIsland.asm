@@ -1047,3 +1047,13 @@ _SeviiTwoIslandHousesScriptText2_RP::
 	text "Piece of..."
 ;	xxxx "123456789012345678"
 	done
+
+_SeviiTwoIslandHousesText_RP_NerdShit::
+	text "Blah! Boring nerd"
+	line "shit. Who cares"
+	cont "'bout the past!"
+	cont "Only the future"
+	cont "matters, and it's"
+	cont "all mine to grasp!"
+;	xxxx "123456789012345678"
+	done

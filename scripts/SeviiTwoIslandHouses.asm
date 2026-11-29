@@ -23,7 +23,7 @@ SeviiTwoIslandHouses_TextPointers:
 	dw SeviiTwoIslandHousesText7
 	dw SeviiTwoIslandHousesText8
 	dw SeviiTwoIslandHousesText9
-	dw SeviiTwoIslandHousesText10
+	dw SeviiTwoIslandHousesText10 ; Paper
 	dw SeviiTwoIslandHousesText11 ; Clipboard
 	; signs
 	dw SeviiTwoIslandHousesSignText1
@@ -43,11 +43,11 @@ SeviiTwoIslandHouses_TextPointers_Rocket:
 	dw GenericNPCText_RocketPath
 	dw GenericNPCText_RocketPath
 	dw GenericNPCText_RocketPath
-	dw GenericNPCText_RocketPath
-	dw SeviiTwoIslandHousesText11 ; Clipboard
+	dw SeviiTwoIslandHousesText10_RP ; Paper
+	dw SeviiTwoIslandHousesText11_RP ; Clipboard
 	; signs
 	dw SeviiTwoIslandHousesSignText1
-	dw SeviiTwoIslandHousesSignText2
+	dw SeviiTwoIslandHousesSignText2_RP
 	dw SeviiTwoIslandHousesSignText3
 	dw SeviiTwoIslandHousesSignText3
 	dw SeviiTwoIslandHousesSignText3
@@ -342,3 +342,9 @@ SeviiTwoIslandHousesResetScripts:
 	ld [wJoyIgnore], a
 	ld [wCurMapScript], a
 	ret
+
+SeviiTwoIslandHousesText10_RP:
+SeviiTwoIslandHousesText11_RP:
+SeviiTwoIslandHousesSignText2_RP:
+	text_far _SeviiTwoIslandHousesText_RP_NerdShit
+	text_end
