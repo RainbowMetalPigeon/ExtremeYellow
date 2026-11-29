@@ -489,25 +489,24 @@ ObsidianWarehouseStatueText:
 	ld a, [wCurrentMenuItem]
 	and a
 	jr nz, .notClick
+; yes click
     ld a, SFX_GO_INSIDE
     call PlaySound
-    ld hl, ObsidianWarehouseStatueText_Click1Post1
-    call PrintText
     SetEvent EVENT_OBSIDIAN_WAREHOUSE_SWITCH_CLICKED
     ld a, $0E ; clear floor block ID
     ld [wNewTileBlockID], a
     lb bc, 3, 24
     predef ReplaceTileBlock
-    jr .done
+    ld hl, ObsidianWarehouseStatueText_Click1Post1
+    jr .printAndEnd
 .secondTry
 ; second click at the statue, door already open, switch broken
     ld hl, ObsidianWarehouseStatueText_Click2
-    call PrintText
-	jr .done
+	jr .printAndEnd
 .notClick
     ld hl, ObsidianWarehouseStatueText_Click1Not
+.printAndEnd
     call PrintText
-.done
     jp TextScriptEnd
 
 ObsidianWarehouseStatueText_Click1Pre:

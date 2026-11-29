@@ -102,7 +102,7 @@ _ObsidianWarehouseStatueText_Click1Post1::
     para "The sound of a"
     line "door opening is"
     cont "heard nearby!"
-    prompt
+    done
 
 _ObsidianWarehouseStatueText_Click1Not::
     text "Better not to..."
