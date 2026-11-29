@@ -2129,7 +2129,7 @@ wPikachuSpawnState:: db
 wd432:: db
 wd433:: db
 wd434:: db
-wd435:: db
+wd435:: db ; UNUSED, edited to remove bumping into Pikachu ("bumpachu")
 wd436:: db
 wPikachuFollowCommandBufferSize:: db
 wPikachuFollowCommandBuffer:: ds 16

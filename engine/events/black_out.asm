@@ -1,7 +1,8 @@
 ResetStatusAndHalveMoneyOnBlackout::
 ; Reset player status on blackout.
-	xor a
-	ld [wd435], a
+; edited to remove bumping into Pikachu ("bumpachu")
+;	xor a
+;	ld [wd435], a
 	xor a ; gamefreak copypasting functions (double xor a)
 	ld [wBattleResult], a
 	ld [wWalkBikeSurfState], a

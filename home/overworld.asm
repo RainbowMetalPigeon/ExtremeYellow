@@ -188,8 +188,9 @@ OverworldLoopLessDelay::
 	call UpdateSprites
 	ld hl, wFlags_0xcd60
 	res 2, [hl]
-	xor a
-	ld [wd435], a
+; edited to remove bumping into Pikachu ("bumpachu")
+;	xor a
+;	ld [wd435], a
 	ld a, 1
 	ld [wCheckFor180DegreeTurn], a
 	ld a, [wPlayerMovingDirection] ; the direction that was pressed last time
@@ -222,8 +223,9 @@ OverworldLoopLessDelay::
 	ld a, [wPlayerLastStopDirection] ; old direction
 	cp b
 	jr z, .noDirectionChange
-	ld a, $8
-	ld [wd435], a
+; edited to remove bumping into Pikachu ("bumpachu")
+;	ld a, $8
+;	ld [wd435], a
 ; unlike in red/blue, yellow does not have the 180 degrees odd code
 	ld hl, wFlags_0xcd60
 	set 2, [hl]
@@ -1281,15 +1283,16 @@ CollisionCheckOnLand::
 	jr nz, .collision
 	call CheckPikachuFollowingPlayer
 	jr nz, .collision
-	ldh a, [hJoyHeld]
-	and $2
-	jr nz, .asm_0a5c
-	ld hl, wd435
-	ld a, [hl]
-	and a
-	jr z, .asm_0a5c
-	dec [hl]
-	jr nz, .collision
+; edited to remove bumping into Pikachu ("bumpachu")
+;	ldh a, [hJoyHeld]
+;	and $2
+;	jr nz, .asm_0a5c
+;	ld hl, wd435
+;	ld a, [hl]
+;	and a
+;	jr z, .asm_0a5c
+;	dec [hl]
+;	jr nz, .collision
 .asm_0a5c
 	ld hl, TilePairCollisionsLand
 	call CheckForJumpingAndTilePairCollisions
