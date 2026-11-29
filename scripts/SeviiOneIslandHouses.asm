@@ -724,10 +724,16 @@ SeviiOneIslandHouses_PinkLeaves_RP: ; 9
 ; did we win?
 	ld a, [wIsInBattle]
 	cp $ff
-	jp z, SeviiOneIslandHousesResetScripts
+	jp z, SeviiOneIslandHousesResetScripts_Pink ; we lost
+; we won
+	ld a, HS_SEVII_BERRY_FOREST_ORM
+	ld [wMissableObjectIndex], a
+	predef HideObjectSevii
+	ld a, HS_SEVII_BERRY_FOREST_MAYOI
+	ld [wMissableObjectIndex], a
+	predef HideObjectSevii
 	ld a, $f0
 	ld [wJoyIgnore], a
-; we won
 	lb de, 7, SPRITE_FACING_UP
 	callfar ChangeSpriteFacing
 	lb de, 3, SPRITE_FACING_DOWN
@@ -786,6 +792,10 @@ SeviiOneIslandHouses_PostPinkBattle2_RP: ; 12
 	call DisplayTextID
 	; fallthrough
 
+SeviiOneIslandHousesResetScripts_Pink:
+	ld a, HS_SEVII_ONE_ISLAND_HOUSES_PINK
+	ld [wMissableObjectIndex], a
+	predef HideObjectSevii
 SeviiOneIslandHousesResetScripts:
 	ld a, 0
 	ld [wJoyIgnore], a

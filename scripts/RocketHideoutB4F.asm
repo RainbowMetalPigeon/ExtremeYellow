@@ -532,12 +532,6 @@ RocketHideout4Text0_RP:
 	ld a, HS_CELADON_MART_4F_ROCKET
 	ld [wMissableObjectIndex], a
 	predef HideObject
-	ld a, HS_SEVII_BERRY_FOREST_ORM
-	ld [wMissableObjectIndex], a
-	predef HideObjectSevii
-	ld a, HS_SEVII_BERRY_FOREST_MAYOI
-	ld [wMissableObjectIndex], a
-	predef HideObjectSevii
 	SetEvent EVENT_GOT_POKE_FLUTE
 	ld hl, RocketHideout4Text0_RP_GotItem
 	call PrintText
