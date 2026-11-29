@@ -432,6 +432,10 @@ ZeroEVs:
 OptionsMenu_LevelCap:
 	ld a, [wLevelCapOption]
 	ld c, a
+; new for RP
+	CheckEvent EVENT_ROCKET_PATH
+	jr nz, .nonePressed
+; finished RP
 	ldh a, [hJoy5]
 	bit 4, a ; right
 	jr nz, .pressedRight

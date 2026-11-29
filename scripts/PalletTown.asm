@@ -439,6 +439,8 @@ IF DEF(_DEBUG)
 	ld a, HS_HALL_OF_FAME_BLUE
 	ld [wMissableObjectIndex], a
 	predef HideObjectExtra
+	ld a, 4
+	ld [wLevelCapOption], a ; NONE
 ENDC
 	jp TextScriptEnd
 

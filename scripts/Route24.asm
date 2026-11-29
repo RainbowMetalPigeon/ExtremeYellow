@@ -583,6 +583,8 @@ Route24Script6:
 	xor a
 	ld [wPikachuHappiness], a
 	ld [wPikachuMood], a
+	ld a, 4
+	ld [wLevelCapOption], a ; NONE
 
 	call LoadPlayerSpriteGraphics
 	call UpdateSprites
