@@ -1,11 +1,8 @@
 _SaffronHouse1Text1:: ; edited
-	text "I really wish to"
-	line "see you soon :)"
+	text "'I really wish to"
+	line "see you soon :)'"
 
-	para "Hey! Don't peep at"
-	line "others' letters!"
-
-	para "This is for my"
+	para "Oh! This is for my"
 	line "date. They live"
 	cont "in JOHTO. I wish"
 	cont "there was a quick"
@@ -33,9 +30,18 @@ _SaffronHouse1Text3:: ; edited
 	done
 
 _SaffronHouse1Text4:: ; edited
-	text "It's a letter from"
+	text "It's a letter for"
 	line "GOLDENROD CITY!"
 
 	para "Better not to read"
 	line "it, it's private."
+	done
+
+; new for RP ==========================
+
+_SaffronHouse1Text4_RP::
+	text "It's not about"
+	line "TEAM ROCKET."
+	cont "Tsk. Wasted ink."
+;	xxxx "123456789012345678"
 	done

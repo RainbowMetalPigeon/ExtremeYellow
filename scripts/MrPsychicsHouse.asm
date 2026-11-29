@@ -41,7 +41,7 @@ MrPsychicsHouse_TextPointers_Rocket:
 	dw GenericNPCText_RocketPath
 	dw SaffronHouse1Text2_RP
 	dw GenericNPCText_RocketPath
-	dw SaffronHouse1Text4
+	dw SaffronHouse1Text4_RP
 	; apartments, new
 	dw GenericNPCText_RocketPath
 	dw GenericNPCText_RocketPath
@@ -290,3 +290,7 @@ SaffronHouse1Text2_RP:
 	ld [wMissableObjectIndex], a
 	predef HideObjectExtra
 	jp TextScriptEnd
+
+SaffronHouse1Text4_RP:
+	text_far _SaffronHouse1Text4_RP
+	text_end

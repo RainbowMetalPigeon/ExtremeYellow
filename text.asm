@@ -166,6 +166,7 @@ INCLUDE "text/VictoryRoad1F.asm"
 INCLUDE "text/RockTunnelB1F.asm"
 INCLUDE "text/LoreleisRoom.asm"
 INCLUDE "text/ViridianCity.asm"
+INCLUDE "text/SaffronPidgeyHouse.asm"
 
 
 SECTION "Text Extra 3", ROMX ; new, to accomodate all .asm text files that became too big and new ones
@@ -173,7 +174,6 @@ INCLUDE "text/OchreCity.asm" ; new
 INCLUDE "text/Traveler.asm" ; new
 INCLUDE "text/PalletTown.asm"
 INCLUDE "text/Route23.asm"
-INCLUDE "text/SaffronPidgeyHouse.asm"
 
 
 SECTION "Text Extra 4", ROMX ; new, to accomodate all .asm text files that became too big and new ones
