@@ -44,3 +44,22 @@ MACRO RPTextChooser
 	ld a, h
 	ld [wMapTextPtr+1], a
 ENDM
+
+; \1 = text label; expects _\1_Before and _\1_After in the text files
+MACRO VillaOwnerText
+\1:
+	text_asm
+	CheckEvent EVENT_FOUND_VIRIDIAN_VILLA_OWNER
+	ld hl, \1_Before
+	jr z, .print
+	ld hl, \1_After
+.print
+	call PrintText
+	jp TextScriptEnd
+\1_Before:
+	text_far _\1_Before
+	text_end
+\1_After:
+	text_far _\1_After
+	text_end
+ENDM

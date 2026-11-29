@@ -422,13 +422,9 @@ ViridianCityText_14_School: ; new
 	text_far _ViridianCityText_14_School
 	text_end
 
-ViridianCityText_NewNPC1: ; new
-	text_far _ViridianCityText_NewNPC1
-	text_end
+	VillaOwnerText ViridianCityText_NewNPC1 ; new
 
-ViridianCityText_15_Villa: ; new
-	text_far _ViridianCityText_15_Villa
-	text_end
+	VillaOwnerText ViridianCityText_15_Villa ; new
 
 ; ================================
 

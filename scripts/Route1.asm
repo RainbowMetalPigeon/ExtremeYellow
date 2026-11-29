@@ -56,6 +56,4 @@ Route1Text5:
 	text_far _Route1Text5
 	text_end
 
-Route1Text7:
-	text_far _Route1Text7
-	text_end
+	VillaOwnerText Route1Text7

@@ -107,7 +107,7 @@ _ViridianCityText_19175::
 	cont "they sober up."
 	done
 
-_ViridianCityText_1917a:: ; edited
+_ViridianCityText_1917a_Before:: ; edited
 	text "This huge villa"
 	line "is so ugly, and"
 	cont "occupies a much"
@@ -120,6 +120,24 @@ _ViridianCityText_1917a:: ; edited
 	para "And the owner"
 	line "never joins the"
 	cont "city activities!"
+;	xxxx "123456789012345678"
+	done
+
+_ViridianCityText_1917a_After:: ; new
+	text "Uh? You did what?"
+
+	para "...you found out"
+	line "that the owner..."
+
+	para "...oh my go..."
+
+	para "Oh no. I said such"
+	line "horrible things,"
+	cont "and yet they..."
+	cont "they were..."
+
+	para "Oh no..."
+	line "Oh no..."
 ;	xxxx "123456789012345678"
 	done
 
@@ -236,7 +254,7 @@ _ViridianCityText_14_School::
 	cont "tomorrow!"
 	done
 
-_ViridianCityText_NewNPC1::
+_ViridianCityText_NewNPC1_Before::
 	text "Look! What a"
 	line "waste of space!"
 
@@ -251,10 +269,44 @@ _ViridianCityText_NewNPC1::
 ;	xxxx "123456789012345678"
 	done
 
-_ViridianCityText_15_Villa::
+_ViridianCityText_NewNPC1_After::
+	text "...what?!"
+
+	para "The old owner of"
+	line "the villa was"
+	cont "never around"
+	cont "because...?"
+
+	para "I said such ugly"
+	line "things about"
+	cont "them, without"
+	cont "knowing..."
+	cont "Without checking,"
+	cont "or caring..."
+
+	para "...I..."
+	line "...I need to"
+	cont "apologize, but I"
+	cont "don't know to"
+	cont "whom..."
+;	xxxx "123456789012345678"
+	done
+
+_ViridianCityText_15_Villa_Before::
 	text "VIRIDIAN VILLA"
 
 	para "'Visitors are"
 	line "NOT welcome!'"
+;	xxxx "123456789012345678"
+	done
+
+_ViridianCityText_15_Villa_After::
+	text "VIRIDIAN VILLA"
+
+	para "'Visitors are"
+	line "NOT welcome!'"
+
+	para "...nor will be."
+	line "Ever."
 ;	xxxx "123456789012345678"
 	done

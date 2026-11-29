@@ -44,6 +44,4 @@ ViridianPokeCenterText6: ; new
 	text_far _ViridianPokeCenterText6
 	text_end
 
-ViridianPokeCenterText7: ; new
-	text_far _ViridianPokeCenterText7
-	text_end
+	VillaOwnerText ViridianPokeCenterText7 ; new

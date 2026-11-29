@@ -108,9 +108,7 @@ ViridianMartText5:
 	sound_get_key_item
 	text_end
 
-ViridianMartText2:
-	text_far _ViridianMartText2
-	text_end
+	VillaOwnerText ViridianMartText2 ; edited
 
 ViridianMartText3:
 	text_far _ViridianMartText3

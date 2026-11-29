@@ -83,7 +83,7 @@ _Route1Text5::
 ;	xxxx "123456789012345678"
 	done
 
-_Route1Text7::
+_Route1Text7_Before::
 	text "In VIRIDIAN there's"
 	line "a huge villa that"
 	cont "everybody hates."
@@ -91,6 +91,21 @@ _Route1Text7::
 	para "It's dilapidated,"
 	line "old, ugly, and"
 	cont "the owner never"
-	cont "show themselves."
+	cont "shows themselves."
+;	xxxx "123456789012345678"
+	done
+
+_Route1Text7_After::
+	text "...what?!"
+	line "You entered that"
+	cont "villa and..."
+
+	para "...so that is why"
+	line "it was so..."
+
+	para "...I... did not"
+	line "think that..."
+
+	para "..."
 ;	xxxx "123456789012345678"
 	done

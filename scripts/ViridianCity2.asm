@@ -49,20 +49,27 @@ ViridianCityText_f190c:
 	text_end
 
 Func_f1911::
-	ld hl, ViridianCityText_f1927
-	CheckEvent EVENT_GOT_POKEDEX
-	jr nz, .gotPokedex
 	ld hl, ViridianCityText_f1922
-.gotPokedex
-	call PrintText
-	ret
+	CheckEvent EVENT_GOT_POKEDEX
+	jr z, .printAndEnd
+; after pokedex
+	CheckEvent EVENT_FOUND_VIRIDIAN_VILLA_OWNER
+	ld hl, ViridianCityText_f1927_Before
+	jr z, .printAndEnd
+	ld hl, ViridianCityText_f1927_After
+.printAndEnd
+	jp PrintText
 
 ViridianCityText_f1922:
 	text_far _ViridianCityText_19175
 	text_end
 
-ViridianCityText_f1927:
-	text_far _ViridianCityText_1917a
+ViridianCityText_f1927_Before:
+	text_far _ViridianCityText_1917a_Before
+	text_end
+
+ViridianCityText_f1927_After:
+	text_far _ViridianCityText_1917a_After
 	text_end
 
 Func_f192c::

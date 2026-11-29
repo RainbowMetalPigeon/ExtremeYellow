@@ -31,6 +31,7 @@ ViridianVilla_TextPointers_Rocket:
 
 ViridianVilla_Text1:
 	text_asm
+	SetEvent EVENT_FOUND_VIRIDIAN_VILLA_OWNER
 	CheckEvent EVENT_GOT_MONJI
 	jr z, .beforeMonji
 ; after MONJI
@@ -230,6 +231,7 @@ ViridianVilla_SignText4:
 
 ViridianVilla_Text1_RP:
 	text_asm
+	SetEvent EVENT_FOUND_VIRIDIAN_VILLA_OWNER
 	CheckEvent EVENT_GOT_MONJI
 	jr z, .beforeMonji
 ; after MONJI
