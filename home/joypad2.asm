@@ -52,7 +52,40 @@ JoypadLowSensitivity::
 	ldh [hFrameCounter], a
 	ret
 
+; edited: skippable with START (see TryArmTextSkip in home/text.asm).
+; While a dialogue is being skipped, or right after a skipped dialogue
+; (its closing wait, one-shot), return at once as if A had been pressed.
 WaitForTextScrollButtonPress::
+	ld a, [wEventFlags + TEXT_SKIP_FLAGS_OFFSET]
+	bit BIT_TEXT_SKIP_ACTIVE, a
+	jr nz, .skip
+	bit BIT_TEXT_SKIP_PENDING, a
+	jr z, .wait
+.skip
+	res BIT_TEXT_SKIP_PENDING, a
+	ld [wEventFlags + TEXT_SKIP_FLAGS_OFFSET], a
+	ret
+.wait
+; _Joypad only lets START through wJoyIgnore while ALLOWED is set, but a dialogue's
+; closing wait (e.g. AfterDisplayingTextID) runs after its unit already ended, and
+; cutscenes set wJoyIgnore = ~(A|B): so set ALLOWED just for the wait, then restore it
+	bit BIT_TEXT_SKIP_ALLOWED, a
+	push af ; saved z flag = ALLOWED was not set
+	set BIT_TEXT_SKIP_ALLOWED, a
+	ld [wEventFlags + TEXT_SKIP_FLAGS_OFFSET], a
+	call WaitForButtonPress_NoSkip
+	pop af
+	ld a, [wEventFlags + TEXT_SKIP_FLAGS_OFFSET] ; ld/res don't touch the restored z flag
+	jr nz, .armIfStart
+	res BIT_TEXT_SKIP_ALLOWED, a
+	ld [wEventFlags + TEXT_SKIP_FLAGS_OFFSET], a
+.armIfStart
+	ldh a, [hJoyPressed] ; was it START? then skip the rest of the dialogue (only if inside a unit)
+	jp TryArmTextSkip
+
+; new: the vanilla wait (A, B or START), never skipped and never arming a skip;
+; for waits that show a screen/picture rather than closing a dialogue
+WaitForButtonPress_NoSkip::
 	ldh a, [hDownArrowBlinkCount1]
 	push af
 	ldh a, [hDownArrowBlinkCount2]
@@ -79,7 +112,11 @@ WaitForTextScrollButtonPress::
 	predef CableClub_Run
 	ldh a, [hJoy5]
 	and A_BUTTON | B_BUTTON
+	jr nz, .pressed
+	ldh a, [hJoyPressed] ; new: a fresh START press also counts
+	and START ; new
 	jr z, .loop
+.pressed
 	pop af
 	ldh [hDownArrowBlinkCount2], a
 	pop af
@@ -88,6 +125,8 @@ WaitForTextScrollButtonPress::
 
 ; (unless in link battle) waits for A or B being pressed and outputs the scrolling sound effect
 ManualTextScroll::
+	CheckEvent EVENT_TEXT_SKIP_ACTIVE ; new: no wait and no SFX_PRESS_AB while skipping
+	ret nz ; new
 	ld a, [wLinkState]
 	cp LINK_STATE_BATTLING
 	jr z, .inLinkBattle

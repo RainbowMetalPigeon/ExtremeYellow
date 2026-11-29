@@ -59,7 +59,7 @@ LeaguePCShowTeam:
 .loop
 	push bc
 	call LeaguePCShowMon
-	call WaitForTextScrollButtonPress
+	call WaitForButtonPress_NoSkip ; edited: a screen, not a dialogue close, so START-skip must not hide it
 	ldh a, [hJoyHeld]
 	bit 1, a
 	jr nz, .exit

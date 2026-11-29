@@ -1547,7 +1547,7 @@ ShowTypeChart::
 	ld b, SET_PAL_TYPE_CHART
 	call RunPaletteCommand
 	call GBPalNormal
-	call WaitForTextScrollButtonPress ; wait for button press
+	call WaitForButtonPress_NoSkip ; edited: a screen, not a dialogue close, so START-skip must not hide it
 ; clear and return to start menu
 	xor a
 	ld [wMenuWatchMovingOutOfBounds], a

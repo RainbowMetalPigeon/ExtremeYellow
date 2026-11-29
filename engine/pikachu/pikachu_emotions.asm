@@ -235,7 +235,7 @@ IF DEF(_DEBUG)
 
 HallOfFamePCForever:
 	callfar HallOfFamePC
-	call WaitForTextScrollButtonPress
+	call WaitForButtonPress_NoSkip ; edited: a screen, not a dialogue close, so START-skip must not hide it
 	jr HallOfFamePCForever
 ELSE
 	ret

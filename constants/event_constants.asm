@@ -96,6 +96,18 @@
 	const EVENT_BEAT_VIRIDIAN_GYM_TRAINER_7
 	const EVENT_BEAT_VIRIDIAN_GYM_TRAINER_8
 	const EVENT_JUST_OPENED_TOWN_MAP ; new
+; new, transient flags for skipping text with START (see TryArmTextSkip in home/text.asm)
+	const EVENT_TEXT_SKIP_ALLOWED ; a skippable dialogue unit (PrintText_NoCreatingTextBox) is printing
+	const EVENT_TEXT_SKIP_ACTIVE  ; START was pressed: fast-forward the rest of the current unit
+	const EVENT_TEXT_SKIP_PENDING ; the last unit was skipped: skip its closing button wait too (one-shot)
+
+; the three text-skip flags must share one byte, so they can be handled together
+DEF TEXT_SKIP_FLAGS_OFFSET EQU EVENT_TEXT_SKIP_ALLOWED / 8
+ASSERT EVENT_TEXT_SKIP_PENDING / 8 == TEXT_SKIP_FLAGS_OFFSET, "text-skip event flags must share one byte"
+DEF BIT_TEXT_SKIP_ALLOWED EQU EVENT_TEXT_SKIP_ALLOWED % 8
+DEF BIT_TEXT_SKIP_ACTIVE  EQU EVENT_TEXT_SKIP_ACTIVE % 8
+DEF BIT_TEXT_SKIP_PENDING EQU EVENT_TEXT_SKIP_PENDING % 8
+DEF TEXT_SKIP_FLAGS_MASK  EQU (1 << BIT_TEXT_SKIP_ALLOWED) | (1 << BIT_TEXT_SKIP_ACTIVE) | (1 << BIT_TEXT_SKIP_PENDING)
 
 ; Pewter City events
 	const_next $68

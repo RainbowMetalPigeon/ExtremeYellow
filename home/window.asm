@@ -289,4 +289,31 @@ PrintText::
 	pop hl
 PrintText_NoCreatingTextBox::
 	bccoord 1, 14
-	jp TextCommandProcessor
+; new: each call is one dialogue "unit" that can be skipped with START.
+; Skipping never jumps over text bytes: TextCommandProcessor keeps running,
+; but every delay/button wait inside the unit becomes a no-op (EVENT_TEXT_SKIP_ACTIVE).
+; On entry: allow skipping, clear any skip state left by a previous unit.
+	ld a, [wEventFlags + TEXT_SKIP_FLAGS_OFFSET]
+	bit BIT_TEXT_SKIP_ALLOWED, a
+	push af ; saved z flag = no outer unit was running
+	and ~((1 << BIT_TEXT_SKIP_ACTIVE) | (1 << BIT_TEXT_SKIP_PENDING))
+	or 1 << BIT_TEXT_SKIP_ALLOWED
+	ld [wEventFlags + TEXT_SKIP_FLAGS_OFFSET], a
+	call TextCommandProcessor
+; On exit: ALLOWED goes back to what it was for the outer unit (if any),
+; the skip itself never carries over to the next box,
+; and a skipped unit also skips its closing button wait (PENDING).
+; Only af is clobbered (ld/res/set don't touch the restored z flag).
+	pop af
+	ld a, [wEventFlags + TEXT_SKIP_FLAGS_OFFSET]
+	res BIT_TEXT_SKIP_ALLOWED, a
+	jr z, .noOuterUnit
+	set BIT_TEXT_SKIP_ALLOWED, a
+.noOuterUnit
+	bit BIT_TEXT_SKIP_ACTIVE, a
+	jr z, .storeFlags
+	res BIT_TEXT_SKIP_ACTIVE, a
+	set BIT_TEXT_SKIP_PENDING, a
+.storeFlags
+	ld [wEventFlags + TEXT_SKIP_FLAGS_OFFSET], a
+	ret

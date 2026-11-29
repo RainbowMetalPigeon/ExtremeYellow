@@ -242,7 +242,7 @@ Paragraph::
 ; back to vanilla
 	call ClearScreenArea
 	ld c, 20
-	call DelayFrames
+	call TextDelayFrames ; edited, was DelayFrames
 	pop de
 	hlcoord 1, 14
 	jp NextChar
@@ -264,7 +264,7 @@ PageChar::
 	lb bc, 7, 18
 	call ClearScreenArea
 	ld c, 20
-	call DelayFrames
+	call TextDelayFrames ; edited, was DelayFrames
 	pop de
 	pop hl
 	hlcoord 1, 11
@@ -288,7 +288,7 @@ AtpgChar:: ; new, for Attackdex
 	lb bc, 8, 18 ; TBV
 	call ClearScreenArea
 	ld c, 20
-	call DelayFrames
+	call TextDelayFrames ; edited, was DelayFrames
 	pop de
 	pop hl
 	hlcoord 1, 10 ; main/only difference wrt Pokedex "page" command
@@ -343,18 +343,42 @@ ScrollTextUpOneLine::
 	dec b
 	jr nz, .clearText
 
-	ld b, 5
-.WaitFrame
-	call DelayFrame
-	dec b
-	jr nz, .WaitFrame
-
-	ret
+; edited: was a 5x DelayFrame loop on b; c is free here, and the wait is skippable
+	ld c, 5
+	jr TextDelayFrames
 
 ProtectedDelay3::
+	CheckEvent EVENT_TEXT_SKIP_ACTIVE ; new
+	ret nz ; new
 	push bc
 	call Delay3
 	pop bc
+	ret
+
+; new: DelayFrames (c frames), unless the current dialogue is being skipped with START
+TextDelayFrames::
+	CheckEvent EVENT_TEXT_SKIP_ACTIVE
+	jp z, DelayFrames
+	ret
+
+; new: call right after polling the joypad, with a = newly pressed buttons.
+; If START is among them while a skippable dialogue unit is printing (and not in a link),
+; arm the text skip for the rest of that unit.
+; Output: nz if the skip was armed by this call. Clobbers only af.
+TryArmTextSkip::
+	bit BIT_START, a
+	ret z
+	ld a, [wLinkState]
+	and a ; LINK_STATE_NONE?
+	jr nz, .no
+	ld a, [wEventFlags + TEXT_SKIP_FLAGS_OFFSET]
+	bit BIT_TEXT_SKIP_ALLOWED, a
+	ret z
+	set BIT_TEXT_SKIP_ACTIVE, a
+	ld [wEventFlags + TEXT_SKIP_FLAGS_OFFSET], a
+	ret ; still nz from the bit check
+.no
+	xor a ; z
 	ret
 
 TextCommandProcessor::
@@ -538,11 +562,14 @@ TextCommand_PAUSE::
 ; wait for button press or 30 frames
 	push bc
 	call Joypad
+	ldh a, [hJoyPressed] ; new
+	call TryArmTextSkip ; new
+	jr nz, .done ; new
 	ldh a, [hJoyHeld]
 	and A_BUTTON | B_BUTTON
 	jr nz, .done
 	ld c, 30 ; half a second
-	call DelayFrames
+	call TextDelayFrames ; edited, was DelayFrames
 .done
 	pop bc
 	pop hl
@@ -551,6 +578,10 @@ TextCommand_PAUSE::
 TextCommand_SOUND::
 ; play a sound effect from TextCommandSounds
 	pop hl
+; new: sounds are muted while the current dialogue is being skipped with START
+	CheckEvent EVENT_TEXT_SKIP_ACTIVE
+	jp nz, NextTextCommand
+; back to vanilla
 	push bc
 	dec hl
 	ld a, [hli]
@@ -573,7 +604,7 @@ TextCommand_SOUND::
 	jr z, .pokemonCry
 	ld a, [hl]
 	call PlaySound
-	call WaitForSoundToFinish
+	callfar TextWaitForSoundToFinish ; edited, was WaitForSoundToFinish: START cuts it
 	pop hl
 	pop bc
 	jp NextTextCommand
@@ -581,7 +612,12 @@ TextCommand_SOUND::
 .pokemonCry
 	push de
 	ld a, [hl]
-	call PlayCry
+; edited: was PlayCry, whose wait can't be cut with START.
+; PlayCry also mutes wLowHealthAlarm for the cry, but that only matters in battle,
+; and the text cries (Oak's speech, Saffron's PIDGEOT) are never played there.
+	call GetCryData
+	call PlaySound
+	callfar TextWaitForSoundToFinish
 	pop de
 	pop hl
 	pop bc
@@ -614,11 +650,13 @@ TextCommand_DOTS::
 	push de
 	call Joypad
 	pop de
+	ldh a, [hJoyPressed] ; new
+	call TryArmTextSkip ; new
 	ldh a, [hJoyHeld] ; joypad state
 	and A_BUTTON | B_BUTTON
 	jr nz, .next ; if so, skip the delay
 	ld c, 10
-	call DelayFrames
+	call TextDelayFrames ; edited, was DelayFrames
 .next
 	dec d
 	jr nz, .loop

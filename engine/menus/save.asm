@@ -10,6 +10,11 @@ LoadSAV:
 	jr c, .badsum
 	call LoadSAV2
 	jr c, .badsum
+; new: text-skip flags are transient, never trust what was saved
+	ld a, [wEventFlags + TEXT_SKIP_FLAGS_OFFSET]
+	and ~TEXT_SKIP_FLAGS_MASK
+	ld [wEventFlags + TEXT_SKIP_FLAGS_OFFSET], a
+; back to vanilla
 	ld a, $2 ; good checksum
 	jr .goodsum
 .badsum

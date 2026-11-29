@@ -7,7 +7,7 @@ DisplayDiploma::
 	ld hl, wd730
 	set 6, [hl]
 	callfar _DisplayDiploma
-	call WaitForTextScrollButtonPress
+	call WaitForButtonPress_NoSkip ; edited: a screen, not a dialogue close, so START-skip must not hide it
 	ld hl, wd730
 	res 6, [hl]
 	call GBPalWhiteOutWithDelay3

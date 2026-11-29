@@ -21,7 +21,7 @@ DisplayMonFrontSpriteInBox::
 	ldh [hStartTileID], a
 	hlcoord 10, 11
 	predef AnimateSendingOutMon
-	call WaitForTextScrollButtonPress
+	call WaitForButtonPress_NoSkip ; edited: a screen, not a dialogue close, so START-skip must not hide it
 	call LoadScreenTilesFromBuffer1
 	call Delay3
 	ld a, $90

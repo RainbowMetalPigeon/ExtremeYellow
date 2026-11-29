@@ -305,7 +305,7 @@ HallofFameRoomScript6:
 	call DelayFrames
 	dec b
 	jr nz, .delayLoop
-	call WaitForTextScrollButtonPress
+	call WaitForButtonPress_NoSkip ; edited: a screen, not a dialogue close, so START-skip must not hide it
 	jp Init
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

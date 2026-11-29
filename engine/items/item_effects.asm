@@ -2531,7 +2531,7 @@ ItemUseMedicine:
 	call LoadMonData
 	ld d, $01
 	callfar PrintStatsBox ; display new stats text box
-	call WaitForTextScrollButtonPress ; wait for button press
+	call WaitForButtonPress_NoSkip ; edited: a screen, not a dialogue close, so START-skip must not hide it
 	xor a ; PLAYER_PARTY_DATA
 	ld [wMonDataLocation], a
 	ld hl, wNewFlags

@@ -3121,9 +3121,9 @@ PrintBattleInfoCore_Omnni::
 ; Battle Info opens the extended nominal-vs-actual stat page, player then
 ; enemy; A/B advances/closes exactly like the ordinary Battle Info page
 	call PrintExtendedBattleInfoCore_Player
-	call WaitForTextScrollButtonPress
+	call WaitForButtonPress_NoSkip ; edited: a screen, not a dialogue close, so START-skip must not hide it
 	call PrintExtendedBattleInfoCore_Enemy
-	call WaitForTextScrollButtonPress
+	call WaitForButtonPress_NoSkip ; edited: a screen, not a dialogue close, so START-skip must not hide it
 .close
 	ret
 

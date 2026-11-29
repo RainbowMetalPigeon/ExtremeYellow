@@ -382,7 +382,7 @@ GainExperience:
 	call AnimateEXPBarAgain ; new
 	ld d, $1
 	callfar PrintStatsBox
-	call WaitForTextScrollButtonPress
+	call WaitForButtonPress_NoSkip ; edited: a screen, not a dialogue close, so START-skip must not hide it
 	call LoadScreenTilesFromBuffer1
 	xor a ; PLAYER_PARTY_DATA
 	ld [wMonDataLocation], a

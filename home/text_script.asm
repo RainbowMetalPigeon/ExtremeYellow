@@ -103,6 +103,11 @@ HoldTextDisplayOpen::
 	jr nz, HoldTextDisplayOpen
 
 CloseTextDisplay::
+; new: the interaction is over, drop any leftover text-skip state
+	ld a, [wEventFlags + TEXT_SKIP_FLAGS_OFFSET]
+	and ~TEXT_SKIP_FLAGS_MASK
+	ld [wEventFlags + TEXT_SKIP_FLAGS_OFFSET], a
+; back to vanilla
 	ld a, [wCurMap]
 	call SwitchToMapRomBank
 	ld a, $90

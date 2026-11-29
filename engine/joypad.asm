@@ -64,6 +64,16 @@ _Joypad::
 	and a
 	ret z
 
+; new: while a skippable dialogue is printing, START is never ignored,
+; so that cutscene text (scripts usually set wJoyIgnore = ~(A|B)) can be skipped too
+	ld b, a
+	ld a, [wEventFlags + TEXT_SKIP_FLAGS_OFFSET]
+	bit BIT_TEXT_SKIP_ALLOWED, a
+	ld a, b
+	jr z, .applyJoyIgnore
+	res BIT_START, a
+.applyJoyIgnore
+; back to vanilla
 	cpl
 	ld b, a
 	ldh a, [hJoyHeld]

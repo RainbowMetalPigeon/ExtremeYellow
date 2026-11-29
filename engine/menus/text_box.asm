@@ -1,5 +1,8 @@
 ; function to draw various text boxes
 DisplayTextBoxID_::
+; new: a new box/menu is shown, so a skipped dialogue's one-shot "skip the closing wait" expires
+	ResetEventA EVENT_TEXT_SKIP_PENDING
+; back to vanilla
 	ld a, [wTextBoxID]
 	cp TWO_OPTION_MENU
 	jp z, DisplayTwoOptionMenu
