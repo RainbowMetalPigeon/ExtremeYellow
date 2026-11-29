@@ -480,6 +480,13 @@ PrintInfoCurrentMove: ; new
 	ld [hl], "?"
 .afterDamagePrinting
 
+	ld a, [wPlayerMoveEffect]
+	cp SWIFT_EFFECT
+	jr nz, .accuracyNotInfinite
+	hlcoord 16, 2
+	ld [hl], "INFINITE"
+	jr .postPrintAccuracy
+.accuracyNotInfinite
 	hlcoord 14, 2
 	xor a
 	ld b, a
@@ -503,6 +510,7 @@ PrintInfoCurrentMove: ; new
 	ld de, wPlayerMoveAccuracyPercent
 	lb bc, 1, 3
 	call PrintNumber ; prints the c-digit, b-byte value at de
+.postPrintAccuracy
 
 	hlcoord 16, 3
 	ld de, wPlayerMoveMaxPP ; wMaxPP
@@ -589,6 +597,13 @@ PrintInfoNewMove: ; new
 	ld [hl], "?"
 .afterDamagePrinting
 
+	ld a, [wPlayerMoveEffect]
+	cp SWIFT_EFFECT
+	jr nz, .accuracyNotInfinite
+	hlcoord 16, 6
+	ld [hl], "INFINITE"
+	jr .postPrintAccuracy
+.accuracyNotInfinite
 	hlcoord 14, 6
 	xor a
 	ld b, a
@@ -612,6 +627,7 @@ PrintInfoNewMove: ; new
 	ld de, wPlayerMoveAccuracyPercent
 	lb bc, 1, 3
 	call PrintNumber ; prints the c-digit, b-byte value at de
+.postPrintAccuracy
 
 	hlcoord 16, 7
 	ld de, wPlayerMoveMaxPP ; wMaxPP

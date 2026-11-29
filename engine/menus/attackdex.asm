@@ -586,6 +586,13 @@ DrawAttackdexEntryOnScreen:
 .afterDamagePrinting
 
 ; print accuracy
+	ld a, [wPlayerMoveEffect]
+	cp SWIFT_EFFECT
+	jr nz, .accuracyNotInfinite
+	hlcoord 9, 5
+	ld [hl], "INFINITE"
+	jr .postPrintAccuracy
+.accuracyNotInfinite
 	hlcoord 7, 5
 	xor a
 	ld b, a
@@ -609,6 +616,7 @@ DrawAttackdexEntryOnScreen:
 	ld de, wPlayerMoveAccuracyPercent
 	lb bc, 1, 3
 	call PrintNumber ; prints the c-digit, b-byte value at de
+.postPrintAccuracy
 
 ; print (base) PP
 	hlcoord 8, 6
