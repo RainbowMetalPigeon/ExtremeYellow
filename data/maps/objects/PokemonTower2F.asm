@@ -6,10 +6,10 @@ PokemonTower2F_Object:
 	warp_event 18,  9, POKEMON_TOWER_1F, 3
 
 	def_bg_events
-	bg_event 16,  4,  3 ; PokemonTower2FSignText1 ; new
+	bg_event 13,  5,  3 ; PokemonTower2FSignText1 ; new
 
 	def_object_events
-	object_event 14,  5, SPRITE_BLUE, STAY, NONE, 1 ; person
+	object_event 14,  5, SPRITE_BLUE, STAY, LEFT, 1 ; person
 	object_event  3,  7, SPRITE_CHANNELER, STAY, RIGHT, 2 ; person
 
 	def_warps_to POKEMON_TOWER_2F
