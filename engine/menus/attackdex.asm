@@ -692,7 +692,7 @@ DrawAttackdexEntryOnScreen:
 	cp SUNNY_DAY
 	jp z, .done
 
-	ld hl, AttackdexText_SunnyDayEffect
+	ld hl, AttackdexText_RainDanceEffect
 	cp RAIN_DANCE
 	jp z, .done
 
