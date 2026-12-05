@@ -644,3 +644,13 @@ _SeviiFiveIslandHousesSignText5_RP::
 	text "Literal garbage."
 ;   xxxx "123456789012345678"
 	done
+
+_SeviiFiveIslandWarehouse2FSignText1_RP::
+	text "A trivial statue."
+;   xxxx "123456789012345678"
+	done
+
+_SeviiFiveIslandWarehouse2FSignText2_RP::
+	text "A banal statue."
+;   xxxx "123456789012345678"
+	done

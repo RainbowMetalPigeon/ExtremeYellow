@@ -246,8 +246,8 @@ SeviiFiveIslandWarehouse2F_TextPointers_Rocket:
 	dw PickUpItemText
 	dw PickUpItemText
 	dw PickUpItemText
-	dw SeviiFiveIslandWarehouse2FSignText1 ; statue
-	dw SeviiFiveIslandWarehouse2FSignText2 ; statue
+	dw SeviiFiveIslandWarehouse2FSignText1_RP ; statue
+	dw SeviiFiveIslandWarehouse2FSignText2_RP ; statue
 	dw SeviiFiveIslandWarehouse2FSignText3 ; door 1
 	dw SeviiFiveIslandWarehouse2FSignText4 ; door 1
 	dw SeviiFiveIslandWarehouse2FSignText5 ; door 4
@@ -628,4 +628,12 @@ SeviiFiveIslandWarehouse2PinkVictoryText:
 
 SeviiFiveIslandWarehouse2FText5_RP:
 	text_far _SeviiFiveIslandWarehouse2FText5_RP
+	text_end
+
+SeviiFiveIslandWarehouse2FSignText1_RP:
+	text_far _SeviiFiveIslandWarehouse2FSignText1_RP
+	text_end
+
+SeviiFiveIslandWarehouse2FSignText2_RP:
+	text_far _SeviiFiveIslandWarehouse2FSignText2_RP
 	text_end
