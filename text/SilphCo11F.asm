@@ -413,8 +413,6 @@ _SilphCo11TextGiovanni_RP_BadgeQuest::
 	cont "all the missing"
 	cont "BADGEs. I already"
 	cont "have the EARTH."
-	cont "Why else would I"
-	cont "be a GYM LEADER?"
 
 	para "And, last but not"
 	line "least, you also"
