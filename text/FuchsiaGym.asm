@@ -244,13 +244,14 @@ _FuchsiaGymGuidePreBattleText::
 	line "riddled with"
 	cont "invisible walls!"
 
-	para "KOGA might appear"
-	line "close, but they"
-	cont "are blocked off!"
-
-	para "You have to find"
-	line "gaps in the walls"
-	cont "to reach them!"
+	para "And not only that!"
+	line "Every GYM trainer"
+	cont "is disguised like"
+	cont "KOGA! You'll need"
+	cont "to find the real"
+	cont "one in the midst"
+	cont "of all the fakes!"
+;	xxxx "123456789012345678"
 	done
 
 _FuchsiaGymGuidePostBattleText::
