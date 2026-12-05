@@ -299,7 +299,7 @@ ObsidianMinesHiddenObjects: ; new
 	db -1 ; end
 
 OchreWonderlandHiddenObjects: ; new
-	hidden_object 56, 21, MEGA_STONE_Y, HiddenItems
+	hidden_object 54, 21, MEGA_STONE_Y, HiddenItems
 	db -1 ; end
 
 PalletTownHiddenObjects: ; new
