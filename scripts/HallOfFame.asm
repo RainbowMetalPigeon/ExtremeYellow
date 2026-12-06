@@ -441,6 +441,10 @@ ObjectsToShow:
 ; ---------------
 
 LoopShowExtra:
+; skip the first-League-only part if we already beat the League once
+	ld hl, ObjectsToShowExtra_Always
+	CheckEvent EVENT_BEAT_LEAGUE_AT_LEAST_ONCE
+	jr nz, .showExtraLoop
 	ld hl, ObjectsToShowExtra
 .showExtraLoop
 	ld a, [hli]
@@ -453,7 +457,10 @@ LoopShowExtra:
 	jr .showExtraLoop
 
 ObjectsToShowExtra:
+; first League only: one-time spawns that must not come back after the 2nd League
 	db HS_SAFARI_ZONE_NORTH_GIOVANNI
+ObjectsToShowExtra_Always:
+; every League
 	db HS_SEAFOAM_ISLANDS_B4F_LORELEI
 	db HS_MR_PSYCHIC_SABRINA
 	db HS_POKEMON_MANSION_2F_BLAINE
@@ -471,6 +478,10 @@ ObjectsToShowExtra:
 ; ---------------
 
 LoopShowSevii:
+; skip the first-League-only part if we already beat the League once
+	ld hl, ObjectsToShowSevii_Always
+	CheckEvent EVENT_BEAT_LEAGUE_AT_LEAST_ONCE
+	jr nz, .showExtraLoop
 	ld hl, ObjectsToShowSevii
 .showExtraLoop
 	ld a, [hli]
@@ -483,7 +494,10 @@ LoopShowSevii:
 	jr .showExtraLoop
 
 ObjectsToShowSevii:
+; first League only: one-time spawns that must not come back after the 2nd League
 	db HS_SEVII_FOUR_ISLAND_CITY_POST_LEAGUE_PINK
+ObjectsToShowSevii_Always:
+; every League
 	db HS_SEVII_DOTTED_HOLE_MELTAN
 	db $ff
 
@@ -491,6 +505,8 @@ ObjectsToShowSevii:
 
 SetBeatLeagueAndRespawnMons:
 	ResetEvent EVENT_BEAT_MEWTWO
+	ResetEvent EVENT_BEAT_SNORLAX_DEN
+	ResetEvent EVENT_BEAT_MELTAN
 ; re-spawn the birds only if we spawn them the first time
 	CheckEvent EVENT_PLACED_ALL_ORBS_IN_RECESSES
 	jr z, .dontShowLegendaryBirbs
