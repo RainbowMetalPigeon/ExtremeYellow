@@ -2,11 +2,11 @@ DebugMenu:
 IF DEF(_DEBUG)
 	call ClearScreen
 
+; useless, overwritten by SetDefaultNames
 	ld hl, DebugPlayerName
 	ld de, wPlayerName
 	ld bc, NAME_LENGTH
 	call CopyData
-
 	ld hl, DebugRivalName
 	ld de, wRivalName
 	ld bc, NAME_LENGTH

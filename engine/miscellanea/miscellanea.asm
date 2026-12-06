@@ -3275,3 +3275,58 @@ DoNotRematchSomeTrainers:: ; z flag if we do not want to rematch
 .sevii
 	; TBE if there are Sevii maps with trainers not to be insta-rematched
 	ret
+
+; =====================================
+
+; new: full-screen controls page shown at the start of a new game (before the
+; boy/girl/enby choice), BATTLE INFO-style box; closed only by pressing A
+ShowButtonExplanation::
+	ld a, 1
+	ldh [hAutoBGTransferEnabled], a
+	call ClearScreen
+	hlcoord 0, 0
+	lb bc, SCREEN_HEIGHT - 2, SCREEN_WIDTH - 2
+	call TextBoxBorder
+	ldh a, [hUILayoutFlags]
+	set 2, a ; single-spaced <NEXT>
+	ldh [hUILayoutFlags], a
+	hlcoord 1, 1
+	ld de, ButtonExplanationText
+	call PlaceString
+	ldh a, [hUILayoutFlags]
+	res 2, a
+	ldh [hUILayoutFlags], a
+; wait for A only, with the blinking down arrow in the bottom-right corner
+	xor a
+	ldh [hDownArrowBlinkCount1], a
+	ld a, 6
+	ldh [hDownArrowBlinkCount2], a
+.wait
+	hlcoord 18, 16
+	call HandleDownArrowBlinkTiming
+	call JoypadLowSensitivity
+	ldh a, [hJoy5]
+	bit BIT_A_BUTTON, a
+	jr z, .wait
+	ld a, SFX_PRESS_AB
+	call PlaySound
+	jp ClearScreen
+
+ButtonExplanationText:
+	db   "BUTTON EXPLANATION"
+	next ""
+	next "Hold B: Run."
+	next ""
+	next "START during a"
+	next "dialogue: skip it."
+	next ""
+	next "SELECT chooses"
+	next "COIN CASE, ROD,"
+	next "BICYCLE, or MAP"
+	next "as appropriate."
+	next ""
+	next "START and SELECT"
+	next "have various extra"
+	next "functions, all"
+	next "prompted in-game!@"
+;	xxxx "123456789012345678"

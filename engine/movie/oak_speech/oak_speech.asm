@@ -85,8 +85,10 @@ OakSpeech:
 	xor a
 	ldh [hTileAnimations], a
 	ld a, [wd732]
-	bit 1, a ; possibly a debug mode bit
+	bit 1, a ; debug mode bit
 	jp nz, .skipChoosingNames
+
+	callfar ShowButtonExplanation ; new
 
 	ld hl, BoyGirlText  ; added to the same file as the other oak text
   	call PrintText     ; show this text
