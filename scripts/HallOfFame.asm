@@ -427,7 +427,6 @@ LoopShow:
 	jr .showLoop
 
 ObjectsToShow:
-;	db HS_ROUTE_21_OAK
 	db HS_VIRIDIAN_FOREST_ERIKA
 	db HS_FIGHTING_DOJO_BRUNO
 	db HS_ROCK_TUNNEL_B1F_BROCK

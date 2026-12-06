@@ -2,11 +2,11 @@ PalletTown_Object:
 	db $b ; border block
 
 	def_warp_events
-	warp_event  5,  5, REDS_HOUSE_1F, 1
+;	warp_event  5,  5, REDS_HOUSE_1F, 1
 ;	warp_event  5,  5, OBSIDIAN_WAREHOUSE_FINAL, 1
 ;	warp_event  5,  5, OBSIDIAN_WAREHOUSE, 1
 ;	warp_event  5,  5, VIRIDIAN_GYM, 1
-;	warp_event  5,  5, HALL_OF_FAME, 1
+	warp_event  5,  5, HALL_OF_FAME, 1
 ;	warp_event  5,  5, SILPH_CO_11F, 4
 ;	warp_event  5,  5, OBSIDIAN_ISLAND, 1
 ;	warp_event  5,  5, CERULEAN_CAVE_EXTRA_FINAL, 3 ; 1-2 entrance, 3 testing near merchant
@@ -43,7 +43,7 @@ PalletTown_Object:
 ;	warp_event  5,  5, ROCKET_HIDEOUT_B4F, 2
 ;	warp_event  5,  5, SILPH_CO_1F, 1
 
-	warp_event 13,  5, BLUES_HOUSE, 1
+;	warp_event 13,  5, BLUES_HOUSE, 1
 ;	warp_event 13,  5, CERULEAN_CAVE_EXTRA_MIDDLE, 23
 ;	warp_event 13,  5, SECLUDED_ATOLL_SE, 1
 ;	warp_event 13,  5, SILPH_CO_9F, 1
@@ -59,7 +59,7 @@ PalletTown_Object:
 ;	warp_event 13,  5, MR_PSYCHICS_HOUSE, 3
 ;	warp_event 13,  5, VIRIDIAN_GYM, 1
 ;	warp_event 13,  5, ROCKET_HIDEOUT_B4F, 2
-;	warp_event 13,  5, SAFARI_ZONE_GATE, 1
+	warp_event 13,  5, SAFARI_ZONE_GATE, 1
 ;	warp_event 13,  5, SILPH_CO_11F, 4
 
 	warp_event 12, 11, OAKS_LAB, 2

@@ -2388,7 +2388,6 @@ ItemUseMedicine:
 	ld hl, VitaminNoEffectText
 	call PrintText
 .vitaminNoEffect2 ; new
-	call ReloadMapData ; needed to expand tileset?
 	jp GBPalWhiteOut
 
 .recalculateStats
