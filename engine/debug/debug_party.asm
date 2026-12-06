@@ -13,7 +13,7 @@ SetDebugTeam:
 	jr .loop
 
 DebugTeam:
-	db MZYGARDE, 100
+	db PORYGONZ, 100
 	db MGENGAR, 100
 	db STARTER_PIKACHU, 100
 ;	db PIKACHU, 5
