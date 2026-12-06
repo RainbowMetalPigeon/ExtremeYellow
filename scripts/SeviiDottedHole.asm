@@ -1,6 +1,7 @@
 SeviiDottedHole_Script:
 	RPTextChooser SeviiDottedHole_TextPointers, SeviiDottedHole_TextPointers_Rocket
 	call EnableAutoTextBoxDrawing
+	ld hl, SeviiDottedHoleTrainerHeaders ; new, without it EndTrainerBattle sets a garbage flag
 	ld de, SeviiDottedHole_ScriptPointers
 	ld a, [wCurMapScript] ; edited
 	call ExecuteCurMapScriptInTable

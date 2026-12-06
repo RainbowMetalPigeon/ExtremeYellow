@@ -16,7 +16,7 @@ DebugTeam:
 	db MZYGARDE, 100
 	db MGENGAR, 100
 	db STARTER_PIKACHU, 100
-	db PIKACHU, 5
+;	db PIKACHU, 5
 ;	db KABUTO, 100
 ;	db MEW, 100
 	db -1 ; end

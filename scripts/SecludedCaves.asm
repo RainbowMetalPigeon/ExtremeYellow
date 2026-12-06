@@ -1,5 +1,6 @@
 SecludedCaves_Script:
 	call EnableAutoTextBoxDrawing
+	ld hl, SecludedCavesTrainerHeaders ; new, without it EndTrainerBattle sets a garbage flag
 	ld de, SecludedCaves_ScriptPointers
 	ld a, [wCurMapScript] ; edited
 	call ExecuteCurMapScriptInTable

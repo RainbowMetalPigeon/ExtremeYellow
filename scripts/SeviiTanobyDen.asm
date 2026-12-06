@@ -1,5 +1,6 @@
 SeviiTanobyDen_Script:
 	call EnableAutoTextBoxDrawing
+	ld hl, SeviiTanobyDenTrainerHeaders ; new, without it EndTrainerBattle sets a garbage flag
 	ld de, SeviiTanobyDen_ScriptPointers
 	ld a, [wCurMapScript] ; edited
 	call ExecuteCurMapScriptInTable

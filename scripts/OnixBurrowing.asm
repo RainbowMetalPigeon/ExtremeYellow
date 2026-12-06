@@ -1,5 +1,6 @@
 OnixBurrowing_Script:
 	call EnableAutoTextBoxDrawing
+	ld hl, OnixBurrowingTrainerHeaders ; new, without it EndTrainerBattle sets a garbage flag
 	ld de, OnixBurrowing_ScriptPointers
 	ld a, [wCurMapScript] ; edited
 	call ExecuteCurMapScriptInTable
