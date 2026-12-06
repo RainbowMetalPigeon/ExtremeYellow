@@ -3296,14 +3296,8 @@ ShowButtonExplanation::
 	ldh a, [hUILayoutFlags]
 	res 2, a
 	ldh [hUILayoutFlags], a
-; wait for A only, with the blinking down arrow in the bottom-right corner
-	xor a
-	ldh [hDownArrowBlinkCount1], a
-	ld a, 6
-	ldh [hDownArrowBlinkCount2], a
+; wait for A only (no down arrow: cleaner for a special info box)
 .wait
-	hlcoord 18, 16
-	call HandleDownArrowBlinkTiming
 	call JoypadLowSensitivity
 	ldh a, [hJoy5]
 	bit BIT_A_BUTTON, a
