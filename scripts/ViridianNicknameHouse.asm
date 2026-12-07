@@ -19,6 +19,11 @@ SpawnRival2Route22:
 	ld a, d
 	cp 8
 	ret nz ; do nothing if we don't have 8 badges
+	CheckEvent EVENT_ROCKET_PATH
+	jr nz, .spawnRival ; no Mt Moon rival battle in RP
+	CheckEvent EVENT_BEAT_MT_MOON_1_RIVAL
+	ret z ; do nothing if we didn't beat the Mt Moon rival too (which must be after the Cinnabar one due to Waterfall)
+.spawnRival
 	ld a, HS_ROUTE_22_RIVAL_2
 	ld [wMissableObjectIndex], a
 	predef ShowObject

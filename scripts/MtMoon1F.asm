@@ -128,6 +128,7 @@ MtMoon1Script4: ; new
 	ld a, [wIsInBattle]
 	cp $ff
 	jp z, MtMoon1FScript_ResetIfLoseVsRival
+; we won
 	xor a                            ; new, to go beyond 200
 	ld [wIsTrainerBattle], a         ; new, to go beyond 200
 	call MtMoon1FScript_RivalFacingDown
