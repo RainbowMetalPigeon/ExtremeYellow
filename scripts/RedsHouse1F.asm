@@ -1,66 +1,15 @@
 RedsHouse1F_Script: ; edited
 	RPTextChooser RedsHouse1F_TextPointers, RedsHouse1F_TextPointers_Rocket
-	ld hl, wCurrentMapScriptFlags
-	bit 5, [hl]
-	res 5, [hl]
-	call nz, RedsHouse1FSetExitTile
 	call EnableAutoTextBoxDrawing
 	ld hl, RedsHouse1F_ScriptPointers
 	ld a, [wCurMapScript] ; edited
 	call CallFunctionInTable
 	ret
 
-RedsHouse1FSetExitTile:
-	CheckEvent EVENT_MOM_TOLD_US_ABOUT_RUNNING_SHOES
-	jr nz, .exitOpen
-	ld a, $2B ; non-working exit block ID
-	jr .replaceTile
-.exitOpen
-	ld a, $0A ; working exit block ID
-.replaceTile
-	ld [wNewTileBlockID], a
-	lb bc, 4, 1 ; Y, X block coordinates
-	predef ReplaceTileBlock
-	ret
-
 RedsHouse1F_ScriptPointers: ; new
 	dw RedsHouse1FScript0
 
-RedsHouse1FScript0:
-	CheckEvent EVENT_MOM_TOLD_US_ABOUT_RUNNING_SHOES
-	ret nz
-; if we have not been told already, check if we are near the door
-	ld a, [wYCoord]
-	cp 7
-	ret nz
-	ld a, [wXCoord]
-	cp 2
-	jr z, .inFrontOfDoor
-	cp 3
-	ret nz
-.inFrontOfDoor
-; player faces mom
-	ld a, PLAYER_DIR_UP
-	ld [wPlayerMovingDirection], a
-; mom faces player (both because who knows which and if will work)
-	ld a, $1
-	ldh [hSpriteIndex], a
-	call SetSpriteMovementBytesToFF
-	ld a, SPRITE_FACING_DOWN
-	ldh [hSpriteFacingDirection], a
-	call SetSpriteFacingDirectionAndDelay
-; other facing because yes
-	ld a, $2
-	ld [wSprite01StateData1MovementStatus], a
-	ld a, SPRITE_FACING_DOWN
-	ld [wSprite01StateData1FacingDirection], a
-; actual dialogue
-	ld a, 5 ; RedsHouse1FMomRunningShoes
-	ldh [hSpriteIndexOrTextID], a
-	call DisplayTextID
-; boring technical stuff
-	SetEvent EVENT_MOM_TOLD_US_ABOUT_RUNNING_SHOES
-	call RedsHouse1FSetExitTile
+RedsHouse1FScript0: ; edited, made trivial
 	ret
 
 RedsHouse1F_TextPointers:
@@ -69,8 +18,6 @@ RedsHouse1F_TextPointers:
 	; signs
 	dw RedsHouse1FTVText
 	dw RedsHouse1FPictureText ; new
-	; scripts
-	dw RedsHouse1FMomRunningShoes ; new
 
 RedsHouse1F_TextPointers_Rocket:
 	dw RedsHouse1FMomText_RP
@@ -109,10 +56,6 @@ RedsHouse1FPictureText_BeforeMissingno: ; new
 
 RedsHouse1FPictureText_AfterMissingno: ; new
 	text_far _RedsHouse1FPictureText_AfterMissingno
-	text_end
-
-RedsHouse1FMomRunningShoes: ; new
-	text_far _RedsHouse1FMomRunningShoes
 	text_end
 
 ; new for RP =========================

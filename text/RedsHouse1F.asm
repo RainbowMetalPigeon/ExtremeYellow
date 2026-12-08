@@ -59,17 +59,6 @@ _RedsHouse1FPictureText_AfterMissingno:: ; new
 	cont "your wide smile."
 	done
 
-_RedsHouse1FMomRunningShoes:: ; new
-	text "MOM: <PLAYER>!"
-
-	para "If you're heading"
-	line "outside, remember"
-	cont "that you can run"
-	cont "at any time by"
-	cont "holding the B"
-	cont "Button."
-	done
-
 _RedsHouse1FDadText:: ; new
 	text "<PLAYER>!!!"
 
