@@ -403,6 +403,8 @@ IF DEF(_DEBUG)
 ;	SetEvent EVENT_GOT_HM06
 ;	SetEvent EVENT_GOT_HM07
 
+;	SetEvent EVENT_OPENED_PALLET_FIELDS
+
 /*
 ;; BATTLE_FACILITY testing
 	ld a, 1
@@ -482,6 +484,7 @@ DebugSetPokedexEntries:
 SamuelNameForPikachu3: db "SAMUEL @" ; new, with a space to make it harder for players to emulate it
 
 DebugItemsList:
+	db CHEAT_CANDY, 1
 	db TOWN_MAP, 1
 	db TM_CASE, 1
 	db MASTER_BALL, 11
@@ -500,7 +503,6 @@ DebugItemsList:
 	db ITEMFINDER, 1
 	db LEGEND_CANDY, 42
 	db RARE_CANDY, 42
-;	db CHEAT_CANDY, 1
 	db MYSTERY_MAP, 1
 	db CHROMOGENE, 99
 ;	db SEVII_COOKIE, 3
