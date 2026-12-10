@@ -19,7 +19,7 @@
 	map_const SEVII_ONE_ISLAND_CITY,         20, 20 ; $00
 	map_const SEVII_TWO_ISLAND_CITY,         20, 22 ; $01
 	map_const SEVII_THREE_ISLAND_CITY,       16, 25 ; $02
-	map_const SEVII_FOUR_ISLAND_CITY,        23, 22 ; $03
+	map_const SEVII_FOUR_ISLAND_CITY,        24, 22 ; $03
 	map_const SEVII_FIVE_ISLAND_CITY,        20, 20 ; $04
 	map_const SEVII_SIX_ISLAND_CITY,         10, 10 ; $05
 	map_const SEVII_SEVEN_ISLAND_CITY,       12, 10 ; $06
@@ -102,7 +102,7 @@ DEF FIRST_INDOOR_MAP_SEVII EQU const_value
 	map_const SEVII_FOUR_ISLAND_HAZARD_ROOM,                  9, 12 ; $4C
 	map_const SEVII_ICEFALL_CAVE_1F,                         19, 20 ; $4D
 	map_const SEVII_ICEFALL_CAVE_2F,                         11, 11 ; $4E
-	map_const SEVII_FOUR_ISLAND_CITY_DIVE,                   23, 22 ; $4F
+	map_const SEVII_FOUR_ISLAND_CITY_DIVE,                   24, 22 ; $4F
 	map_const SEVII_FOUR_ISLAND_CITY_DIVE_CAVERN,            33, 27 ; $50
 	map_const SEVII_FOUR_ISLAND_PARKOUR_UNDERGROUND,         18, 12 ; $TBE
 	map_const SEVII_UNDERGROUND_FOUR,                        28, 16 ; $51

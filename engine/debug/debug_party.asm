@@ -39,6 +39,10 @@ IF DEF(_DEBUG)
 	ld [wTownVisitedFlag_Sevii], a ; new, for sevii
 	ld [wTownVisitedFlag_Sevii + 1], a ; new, for sevii
 
+	; parkour record default (normally seeded by the One Island pier cutscene)
+	ld a, 241
+	ld [wParkourPathSeconds_Record], a
+
 	; Get all badges except Earth Badge.
 	ld a, ~(1 << BIT_EARTHBADGE)
 ;	ld a, %11111110
@@ -377,6 +381,27 @@ IF DEF(_DEBUG)
 ;	SetEvent EVENT_UNLOCKED_DAYCARE_STAT_EXP_SPC
 
 ;	SetEvent EVENT_SS_ANNE_RETURNED
+
+;	SetEvent EVENT_GOT_TM11
+;	SetEvent EVENT_GOT_TM34
+;	SetEvent EVENT_GOT_TM42
+;	SetEvent EVENT_GOT_TM24
+;	SetEvent EVENT_GOT_TM41
+;	SetEvent EVENT_GOT_TM13
+;	SetEvent EVENT_GOT_TM48
+;	SetEvent EVENT_GOT_TM49
+;	SetEvent EVENT_GOT_TM18
+;	SetEvent EVENT_GOT_TM21
+;	SetEvent EVENT_GOT_TM51
+;	SetEvent EVENT_GOT_TM54
+;	SetEvent EVENT_GOT_TM06
+;	SetEvent EVENT_GOT_TM38
+;	SetEvent EVENT_GOT_HM01
+;	SetEvent EVENT_GOT_HM02
+;	SetEvent EVENT_GOT_HM03
+;	SetEvent EVENT_GOT_HM05
+;	SetEvent EVENT_GOT_HM06
+;	SetEvent EVENT_GOT_HM07
 
 /*
 ;; BATTLE_FACILITY testing
