@@ -606,58 +606,6 @@ UpdatePartyMonSpecialStatsAfterPersonalization::
 	jr nz, .loop
 	ret
 
-; input: mon species in d
-; outpit: types in d and e
-ExtractMonsTypesForMovingIntoParty::
-	ld a, [wPersonalizationTypes] ; 0=NO, 1=YES
-	and a
-	jr z, .vanillaTypes
-
-; new types
-	push de
-	ld a, d
-	ld b, a ; b holds the current mon species
-	ld hl, ListOfMonsAndTypesToChange_Altered
-.loopTypesToChange
-	ld a, [hl] ; a points to the mon species entry, and hl points to the first type
-	inc hl
-	cp -1 ; terminator
-	jr z, .matchNotFound
-; we didn't hit the terminator
-	cp b ; is the current pokemon we're looking at the same as the table entry?
-	jr nz, .increasehlby2 ; if not, go to the next entry
-; it's a match!
-	jr .matchFound
-.increasehlby2
-	inc hl ; hl points to the second type
-	inc hl ; hl points to the next mon species
-	jr .loopTypesToChange
-.matchFound
-	pop de
-	ld a, [hl]
-	ld d, a
-	ld a, [hl]
-	ld e, a
-	ret
-.matchNotFound
-	pop de
-; fallthrough
-
-.vanillaTypes
-	ld a, d ; a has the mon's species
-	dec a
-	ld hl, BaseStats
-	ld bc, BASE_DATA_SIZE
-	call AddNTimes
-	ld de, wMonHeader
-	call CopyData
-
-	ld a, [wMonHType1]
-	ld d, a
-	ld a, [wMonHType2]
-	ld e, a
-	ret
-
 ; mon ID in d
 ; c flag if match found
 CheckIfMonHasDeltaSpecies::
