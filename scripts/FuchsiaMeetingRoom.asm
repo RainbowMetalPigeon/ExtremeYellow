@@ -73,7 +73,7 @@ FuchsiaMeetingRoomTextKoga:
 	text_far _FuchsiaMeetingRoomTextKoga
 	text_end
 
-RandomizeHowManyTrainersBeforeKoga:
+RandomizeHowManyTrainersBeforeKoga::
 	call Random
 	and %00000111 ; a is in [0,7]
 	cp 7
@@ -95,7 +95,7 @@ FuchsiaMeetingRoomText7_RP:
 	ld a, HS_FUCHSIA_GYM_KOGA
 	ld [wMissableObjectIndex], a
 	predef ShowObjectExtra
-	call RandomizeHowManyTrainersBeforeKoga
+	call RandomizeHowManyTrainersBeforeKoga ; unnecessary?
 	call UpdateSprites
 	call Delay3
 	call GBFadeInFromBlack

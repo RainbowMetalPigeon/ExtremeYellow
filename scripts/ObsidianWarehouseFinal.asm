@@ -88,7 +88,12 @@ EndTrainerBattle_Custom:
 ;	call ShowNPCsAfterObsidianGiovanni ; unnecessary right now, so not written
 	call ShowExtraNPCsAfterObsidianGiovanni
 	call ShowExtra2NPCsAfterObsidianGiovanni
+
+	CheckEvent EVENT_SPOKEN_WITH_KOGA_IN_MEETING_ROOM
+	jr nz, .alreadySpokenWithKoga
+	callfar RandomizeHowManyTrainersBeforeKoga
 	SetEvent EVENT_SPOKEN_WITH_KOGA_IN_MEETING_ROOM ; just in case we cleared Obsidian before speaking with Koga
+.alreadySpokenWithKoga
 
 	call UpdateSprites
 	call Delay3
