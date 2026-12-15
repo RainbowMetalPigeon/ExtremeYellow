@@ -432,9 +432,13 @@ LoadTrainerNumber:: ; loads [wTrainerNo] in d for normal trainers, and adds the 
 	ld a, [wTrainerNo]
 	cp 58 ; first non-right-hand of the gym leader: trainerNo-58 is <0, so c flag, for all the right hands, and is >=0, so nc, for all the others
 	jr nc, .normalLoading
-; we're facing a right hand of a gym leader
+; we're facing a right hand of a gym leader: if we're on RP, load the last party regardless of how many badges we have
+	push bc ; unnecessary?
+	CheckEvent EVENT_ROCKET_PATH
+	ld b, 7 ; last team
+	jr nz, .indeed8Badges
+; not on RP, check how many badges we have
 	call CountHowManyBadgesWrapped ; a contains the # badges
-	push bc ; why?
 	cp 8 ; do we have 8 badges already? So we're rematching the cooltrainers in the gyms?
 	ld b, 7 ; let's load the last team
 	jr z, .indeed8Badges
@@ -443,7 +447,7 @@ LoadTrainerNumber:: ; loads [wTrainerNo] in d for normal trainers, and adds the 
 .indeed8Badges
 	ld a, [wTrainerNo]
 	add b ; adds b to a
-	pop bc
+	pop bc ; unnecessary?
 	ld d, a
 	ret
 .normalLoading

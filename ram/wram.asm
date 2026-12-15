@@ -1508,7 +1508,7 @@ wCriticalHitOrOHKO:: db
 
 wMoveMissed:: db
 
-; always 0
+; functionally used only by Perish Song
 wPlayerStatsToDouble:: db
 
 ; always 0
@@ -1540,7 +1540,7 @@ wPlayerBattleStatus2:: db
 ; bit 3 - transformed
 wPlayerBattleStatus3:: db
 
-; always 0
+; functionally used only by Perish Song
 wEnemyStatsToDouble:: db
 
 ; always 0
