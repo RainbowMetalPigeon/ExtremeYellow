@@ -1674,7 +1674,7 @@ ItemUseMedicine:
 	ld de, wBattleMonStats
 	ld bc, NUM_CURRENT_STATS * 2
 	call CopyData ; copy party stats to in-battle stat data
-	predef DoubleOrHalveSelectedStats
+;	predef DoubleOrHalveSelectedStats ; functionally unused, could only lead to bugs with Perish Song
 	jp .doneHealing
 
 .healHP

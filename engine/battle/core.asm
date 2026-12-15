@@ -7160,10 +7160,10 @@ SwapPlayerAndEnemyLevels:
 ;LoadPlayerBackPic ; edited, was here but has been moved to slideplayerenemy.asm
                    ; because called only by SlidePlayerAndEnemySilhouettesOnScreen which is there
 
-; does nothing since no stats are ever selected (barring glitches)
-DoubleOrHalveSelectedStats:
-	callfar DoubleSelectedStats
-	jpfar HalveSelectedStats
+;; does nothing since no stats are ever selected (barring glitches)
+;DoubleOrHalveSelectedStats: ; functionally unused, could only lead to bugs with Perish Song
+;	callfar DoubleSelectedStats
+;	jpfar HalveSelectedStats
 
 ScrollTrainerPicAfterBattle:
 	jpfar _ScrollTrainerPicAfterBattle
