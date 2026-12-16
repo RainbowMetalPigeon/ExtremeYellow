@@ -74,6 +74,11 @@ LanceScript4:
 LanceScript0:
 	CheckEvent EVENT_BEAT_LANCE
 	ret nz
+; new for RP: Lance was eliminated earlier in this League (we lost to Pink afterwards):
+; count them as beaten again, which also re-activates the Champion's Room for Pink
+	CheckEvent EVENT_RP_ELIMINATED_LANCE
+	jp nz, SetLanceAsBeatenAndSetChampionsScript
+; vanilla Lance's room's movements 
 	ld hl, LanceTriggerMovementCoords
 	call ArePlayerCoordsInArray
 	jp nc, CheckFightingMapTrainers
