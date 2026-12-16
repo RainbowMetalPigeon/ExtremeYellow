@@ -26,6 +26,8 @@ AgathaShowOrHideExitBlock:
 .dontStopMusic
 ; BTV
 ; new
+	CheckEvent EVENT_RP_ELIMINATED_AGATHA
+	jr nz, .freeExitToNextRoom
 	CheckEvent EVENT_BEAT_AGATHAS_ROOM_TRAINER_0
 	jr nz, .freeExitToNextRoom
 	CheckEvent EVENT_BEAT_AGATHAS_ROOM_TRAINER_1

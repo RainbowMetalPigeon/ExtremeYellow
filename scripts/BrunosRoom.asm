@@ -26,6 +26,8 @@ BrunoShowOrHideExitBlock:
 .dontStopMusic
 ; BTV
 ; new
+	CheckEvent EVENT_RP_ELIMINATED_BRUNO
+	jr nz, .freeExitToNextRoom
 	CheckEvent EVENT_BEAT_BRUNOS_ROOM_TRAINER_0
 	jr nz, .freeExitToNextRoom
 	CheckEvent EVENT_BEAT_BRUNOS_ROOM_TRAINER_1
