@@ -2923,8 +2923,8 @@ ItemUsePokeflute:
 .notPewterPokecenter ; new
 	cp VERMILION_CITY
 	jr nz, .noSnorlaxOrPikachuOrMachampToWakeUp ; wrong city
-	CheckEvent EVENT_BEAT_LEAGUE_AT_LEAST_ONCE
-	jr z, .noSnorlaxOrPikachuOrMachampToWakeUp ; Machamp hasn't finished building yet
+	CheckHideShow HS_VERMILION_MACHAMP ; z flag if is SHOW, nz if is HIDE
+	jr nz, .noSnorlaxOrPikachuOrMachampToWakeUp ; Machoke/Machamp hasn't finished building yet
 	ld hl, VermilionMachampFluteCoords
 	call ArePlayerCoordsInArray
 	jr nc, .noSnorlaxOrPikachuOrMachampToWakeUp
