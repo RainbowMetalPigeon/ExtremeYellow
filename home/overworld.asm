@@ -800,6 +800,9 @@ HandleBlackOut::
 	jp OverworldLoop
 .vanilla
 ; BTV
+; new: never carry the keep-music flag (Champion win / RP Oak kill) across a blackout
+	ld hl, wFlags_D733
+	res 1, [hl]
 	call GBFadeOutToBlack
 	ld a, $08
 	call StopMusic
