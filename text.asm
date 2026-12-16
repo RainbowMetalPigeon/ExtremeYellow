@@ -97,7 +97,6 @@ INCLUDE "text/Museum2F.asm"
 INCLUDE "text/CeladonMansionRoofHouse.asm"
 INCLUDE "text/CeladonMansionRoof.asm"
 INCLUDE "text/VermilionOldRodHouse.asm"
-INCLUDE "text/CeladonMart1F.asm"
 
 
 SECTION "Text 6", ROMX
@@ -326,6 +325,7 @@ INCLUDE "text/ViridianSchoolHouse.asm"
 INCLUDE "text/CeruleanCaveB1F.asm"
 INCLUDE "text/Route1.asm"
 INCLUDE "text/LavenderMart.asm"
+INCLUDE "text/CeladonMart1F.asm"
 
 
 ; new: splitted the Pokédex text into two separate sections

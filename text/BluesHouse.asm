@@ -463,6 +463,18 @@ _BluesHouseScriptText1::
 	text "AAAHHH!"
 
 	para "No! No, no, WHY?!"
+
+	para "...f-first my"
+	line "parents..."
+	cont "And now..."
+	cont "<RIVAL>..."
+	cont "and Gramps..."
+
+	para "...I..."
+	line "I can't continue."
+	cont "This is too much."
+	cont "This is too much."
+	cont "I... can't..."
 ;	xxxx "123456789012345678"
 	done
 
