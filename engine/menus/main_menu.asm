@@ -122,16 +122,21 @@ MainMenu:
 	ld a, [wCurMap] ; map ID
 	cp HALL_OF_FAME
 ; edited for RP
+	jr nz, .checkRPCredits
+; we are in the HoF: are we on RP? If yes, we DON'T do the special Pallet warp
+	CheckEvent EVENT_ROCKET_PATH
 	jr z, .respawnInPallet
+	jp SpecialEnterMap
+.checkRPCredits
+; is it the RP Credits?
 	cp SILPH_CO_11F
 	jp nz, SpecialEnterMap
-; is it the RP Credits?
 	CheckAndResetEvent EVENT_RP_CREDITS
 	jp z, SpecialEnterMap
 ; BTV
 .respawnInPallet
 ; we autosaved in the HoF after winning the League: need to set special warp to Pallet
-	xor a
+	xor a ; faster way to say "ld a, PALLET_TOWN"
 	ld [wDestinationMap], a
 	ld hl, wd732
 	set 2, [hl] ; fly warp or dungeon warp

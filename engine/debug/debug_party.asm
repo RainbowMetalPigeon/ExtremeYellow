@@ -14,11 +14,11 @@ SetDebugTeam:
 
 DebugTeam:
 	db CHARIZARD, 50
-	db MGENGAR, 100
+	db MMEWTWOY, 100
 	db STARTER_PIKACHU, 100
-;	db PIKACHU, 5
-;	db KABUTO, 100
-;	db MEW, 100
+;	db ARTICUNO, 5
+;	db ZAPDOS, 100
+;	db MOLTRES, 100
 	db -1 ; end
 
 DebugStart:
@@ -337,7 +337,7 @@ IF DEF(_DEBUG)
 ;	SetEvent EVENT_SEVII_UNDERGROUND_BUTTON_PRESSED_SEVEN
 ;	callfar HideUndegroundGuard.hideGuards
 
-	SetEvent EVENT_BEAT_LEAGUE_AT_LEAST_ONCE
+;	SetEvent EVENT_BEAT_LEAGUE_AT_LEAST_ONCE
 
 ;	SetEvent EVENT_BEAT_ALL_GYMS_REMATCH
 ;	SetEvent EVENT_BEAT_CHAMPION_FINAL_REMATCH
@@ -505,7 +505,7 @@ DebugItemsList:
 	db RARE_CANDY, 42
 	db MYSTERY_MAP, 1
 	db CHROMOGENE, 99
-;	db SEVII_COOKIE, 3
+	db BERSERK_GENE, 3
 	db FLAME_PLUME, 1
 	db SECRET_KEY, 1
 	db CARD_KEY, 1
@@ -515,7 +515,7 @@ DebugItemsList:
 ;	db ICE_ORB, 1
 ;	db THUNDER_ORB, 1
 ;	db FIRE_ORB, 1
-	db MAX_REPEL, 3
+	db BEER, 3
 	db LUNAR_RELIC, 1
 ;	db EXP_ALL, 1
     db SHINY_CHARM, 1

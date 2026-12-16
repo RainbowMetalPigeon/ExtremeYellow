@@ -292,10 +292,7 @@ HallofFameRoomScript6:
 	ld [hl], a ; wAgathasRoomCurScript
 	ld [wLancesRoomCurScript], a
 	ld [wCurMapScript], a
-	; Elite 4 events
-	ResetEventRange INDIGO_PLATEAU_EVENTS_START, INDIGO_PLATEAU_EVENTS_END, 1
-;	xor a ; useless
-;	ld [wCurMapScript], a ; useless, done above
+	ResetEventRange INDIGO_PLATEAU_EVENTS_START, INDIGO_PLATEAU_EVENTS_END, 1 ; Elite 4 events
 	ld a, PALLET_TOWN
 	ld [wLastBlackoutMap], a
 	farcall SaveSAVtoSRAM
