@@ -244,9 +244,9 @@ _BrockPreBattleText_RP::
 	line "Don't expect me to"
 	cont "hold back! I'll"
 	cont "use my strongest"
-	cont "ROCK team and be"
-	cont "the wall you won't"
-	cont "ever surpass!"
+	cont "team and be the"
+	cont "ROCK wall you'll"
+	cont "never surpass!"
 ;	xxxx "123456789012345678"
 	done
 

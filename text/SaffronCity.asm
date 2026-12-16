@@ -308,8 +308,8 @@ _SaffronClimbClubText1_RP_Before::
 
 	para "...you won."
 	line "Come in, take"
-	cont "this and never"
-	cont "speak to me again."
+	cont "this and speak to"
+	cont "me never again."
 ;	xxxx "123456789012345678"
 	prompt
 
