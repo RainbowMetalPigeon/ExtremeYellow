@@ -286,11 +286,17 @@ LanceEndBattleText_RP:
 
 LanceAfterBattleText_RP:
 	text_asm
+; just beaten in this run? (the lobby resets EVENT_BEAT_LANCE, not EVENT_BEAT_CHAMPION_RIVAL)
+	CheckEvent EVENT_BEAT_LANCE
+	jr nz, .alreadyBeaten
+	call SetLanceAsBeatenAndSetChampionsScript
+	ld hl, LanceAfterBattleText_RP_Before
+	jr .printAndEnd
+.alreadyBeaten
 	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
 	ld hl, LanceAfterBattleText_RP_After
 	jr nz, .printAndEnd
 ; didn't beat Blue yet
-	call SetLanceAsBeatenAndSetChampionsScript
 	ld hl, LanceAfterBattleText_RP_Before
 .printAndEnd
 	call PrintText

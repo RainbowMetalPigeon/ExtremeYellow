@@ -42,6 +42,14 @@ GaryScript0:
 ; ==================================
 
 GaryScript1: ; it starts here because of AgatasRoom
+; new for RP: Rival already killed in an earlier run (lost to HoF Oak), so the room stays empty
+	CheckEvent EVENT_ROCKET_PATH
+	jr z, .rivalAlive
+	CheckEvent EVENT_RP_BEAT_PINK_SIX_ISLAND
+	jr nz, .rivalAlive
+	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+	jp nz, ResetGaryScript
+.rivalAlive
 	ld a, $ff
 	ld [wJoyIgnore], a
 	ld hl, wSimulatedJoypadStatesEnd
