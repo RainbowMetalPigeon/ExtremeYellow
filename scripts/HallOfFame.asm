@@ -566,7 +566,12 @@ HallofFameRoomScript1_RP:
 HallofFameRoomScript2_RP:
 	ld a, [wIsInBattle]
 	cp $ff
-	jp z, HoFResetScripts
+	jr nz, .won
+; lost: drop the Champion's keep-music flag, or the map music stays stuck after the blackout
+	ld hl, wFlags_D733
+	res 1, [hl]
+	jp HoFResetScripts
+.won
 ; we won
 	SetEvent EVENT_RP_BEAT_HOF_OAK
 	ld a, $f0
@@ -594,11 +599,11 @@ HallofFameRoomScript2_RP:
     ld c, 150
     call DelayFrames
     call GBFadeInFromBlack
-; reset victory music flag
-	ld hl, wFlags_D733 ; was set by ChampionsRoom, prevents music from changing when changing map
-	res 1, [hl]
+; keep map music off until we leave via the HoF PC (cleared in HallofFameRoomScript3_RP)
+	ld hl, wFlags_D733 ; bit 1 prevents music from changing when changing map
+	set 1, [hl]
 ; load next script
-	jr HoFResetScripts
+	jp HoFResetScripts
 
 HallofFameRoomText1_RP:
 	text_far _HallofFameRoomText1_RP
@@ -631,6 +636,9 @@ HallofFameRoomScript3_RP:
 	call DelayFrames
 ; reset INDIGO events
 	ResetEventRange INDIGO_PLATEAU_EVENTS_START, INDIGO_PLATEAU_EVENTS_END, 1
+; music may change on map change again
+	ld hl, wFlags_D733
+	res 1, [hl]
 ; warp player back to entrance of Indigo League
 	ld a, SPRITE_FACING_UP
 	ld [wSpritePlayerStateData1FacingDirection], a
