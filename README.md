@@ -158,7 +158,7 @@ Pokémon Extreme Yellow, especially V2, narrates a darker and heavier story than
 - Incubator: Ferropexola, Frenchorange
 - Fuji sprite: Mauvesea, FrenchOrange
 - Game Freak, Creatures Inc., Nintendo, and TPCI for creating Pokémon
-- My alpha and beta testers, in alphabetical order: darthkenoby, DEvans110, PokefanMarcel, Porygondolier, Tim, ZetaPhoenix, !DJ_Bulunt, and some more "offline" people :)
+- My alpha and beta testers, in alphabetical order: Cramorant, darthkenoby, DEvans110, PokefanMarcel, Porygondolier, Tim, ZetaPhoenix, !DJ_Bulunt, and some more "offline" people :)
 - PLEASE CONTACT ME if I forgot to add your name for anything of yours that I have used!!! In which case I first apologize, and then I'll put remedy as soon as possible!
 
 (*) "Anomalies" refers to Mega Zygarde, Ultra Necrozma, Mega Rayquaza, Eternamax Eternatus, and Arceus.
