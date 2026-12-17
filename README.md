@@ -19,6 +19,7 @@ V2 brings *even more* content, most notably the Sevii Islands, offering for the 
 - 5 new HMs / field moves: Whirlpool, Rock Smash, Waterfall, Rock Climb, and DIVE, which lets you explore an underwater world, including a dedicated Sub Ball
 - Day/Night cycle, with different palettes and wild encounters
 - optional Gen4 physical/special split AND Gen2 special split
+- new options to toggle the difficulty up or down, to cater from causal to hardcore players
 - modern moves: weathers, terrains, entry hazards, Trick Room, Perish Song, modernized Roar/Whirlwind, and more!
 - TM Case to hold infinitely reusable TMs without cluttering the backpack
 - the plot is further extended, with new arcs, quests, and characters
