@@ -131,7 +131,7 @@ Pokémon Extreme Yellow, especially V2, narrates a darker and heavier story than
 - possibility to surrender in trainer battles
 - multiple rumors and urban legends have been merged to create the ultimate end-game maze...
 
-## Credits (WARNING! CONTAINS SPOILERS!)
+## Credits & Thanks (WARNING! CONTAINS SPOILERS!)
 
 - pret (Pokémon Reverse Engineer Team) first and foremost, as they enabled me to work on this project in the first place
 - Vortiene, for their invaluable help, suggestions, teaching, and support over the months; this game would have likely never seen the light of day without their help (their contributions include, but are definitely not limited to: code to give trainers' Pokémon Stat Exp; code to have the elevators' wirring depend on the number of traveled floors; code to expand the number of hideable sprites; code to allow instant re-usage of Repellent; directions on how to free needed memory; too many to be counted times when they taught me about assembly, Game Boy architecture, and RBY framework); also for the Armored Mewtwo sprites
@@ -158,6 +158,7 @@ Pokémon Extreme Yellow, especially V2, narrates a darker and heavier story than
 - Incubator: Ferropexola, Frenchorange
 - Fuji sprite: Mauvesea, FrenchOrange
 - Game Freak, Creatures Inc., Nintendo, and TPCI for creating Pokémon
+- My alpha and beta testers, in alphabetical order: darthkenoby, DEvans110, PokefanMarcel, Porygondolier, Tim, ZetaPhoenix, !DJ_Bulunt, and some more "offline" people :)
 - PLEASE CONTACT ME if I forgot to add your name for anything of yours that I have used!!! In which case I first apologize, and then I'll put remedy as soon as possible!
 
 (*) "Anomalies" refers to Mega Zygarde, Ultra Necrozma, Mega Rayquaza, Eternamax Eternatus, and Arceus.
