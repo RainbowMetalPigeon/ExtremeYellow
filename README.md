@@ -9,6 +9,7 @@ V2 brings *even more* content, most notably the Sevii Islands, offering for the 
 *You can join Extreme Yellow Discord Server for more updates and discussions: https://discord.gg/QAX4c4xMJY*
 
 *Release Trailer for V2: https://youtu.be/_tOfab8W6Zw*
+
 *Release Trailer for V1: https://youtu.be/mpJMsHOmtlQ*
 
 ## Summary of changes for V2 (without spoilers)
